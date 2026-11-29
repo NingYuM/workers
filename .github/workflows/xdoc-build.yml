@@ -1,5 +1,5 @@
 name: Build xdoc binaries
-run-name: Build xdoc at ${{ inputs.source_revision }}
+run-name: ${{ inputs.source_short_sha && format('Build xdoc at {0}', inputs.source_short_sha) || 'Build xdoc binaries' }}
 
 on:
   workflow_dispatch:
@@ -7,6 +7,10 @@ on:
       source_revision:
         description: Full source commit SHA
         required: true
+        type: string
+      source_short_sha:
+        description: First nine characters of source_revision, for the run title
+        required: false
         type: string
 
 permissions:
@@ -34,10 +38,15 @@ jobs:
         uses: actions/github-script@v9
         env:
           SOURCE_REVISION: ${{ inputs.source_revision }}
+          SOURCE_SHORT_SHA: ${{ inputs.source_short_sha }}
         with:
           script: |
-            if (!/^[0-9a-f]{40}$/.test(process.env.SOURCE_REVISION)) {
+            const { SOURCE_REVISION, SOURCE_SHORT_SHA } = process.env;
+            if (!/^[0-9a-f]{40}$/.test(SOURCE_REVISION)) {
               throw new Error('Expected a full source commit SHA');
+            }
+            if (SOURCE_SHORT_SHA && SOURCE_SHORT_SHA !== SOURCE_REVISION.slice(0, 9)) {
+              throw new Error('Run title must use the first nine characters of the source commit SHA');
             }
       - name: Configure Git line endings
         run: git config --global core.autocrlf false
