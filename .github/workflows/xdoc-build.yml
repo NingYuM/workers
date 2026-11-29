@@ -1,0 +1,121 @@
+name: Build xdoc binaries
+run-name: Build xdoc at ${{ inputs.source_revision }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_revision:
+        description: Full source commit SHA
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build xdoc (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: linux-x64
+          - os: ubuntu-22.04-arm
+            target: linux-arm64
+          - os: macos-15
+            target: macos-arm64
+          - os: windows-latest
+            target: windows-x64
+    steps:
+      - name: Validate source SHA
+        uses: actions/github-script@v9
+        env:
+          SOURCE_REVISION: ${{ inputs.source_revision }}
+        with:
+          script: |
+            if (!/^[0-9a-f]{40}$/.test(process.env.SOURCE_REVISION)) {
+              throw new Error('Expected a full source commit SHA');
+            }
+      - name: Configure Git line endings
+        run: git config --global core.autocrlf false
+      - name: Checkout pinned source
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ secrets.SOURCE_REPO }}
+          token: ${{ secrets.ACCESS_TOKEN }}
+          ref: ${{ inputs.source_revision }}
+          path: source
+          persist-credentials: false
+      - name: Read native toolchain configuration
+        id: toolchain
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs');
+            core.setOutput('versions', JSON.parse(fs.readFileSync('source/tools/xdoc-cli-toolchain.json', 'utf8')));
+      - name: Checkout Crescent
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ fromJSON(steps.toolchain.outputs.versions).nativeSources.crescent.repository }}
+          ref: ${{ fromJSON(steps.toolchain.outputs.versions).nativeSources.crescent.revision }}
+          path: refs/crescent
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '>=${{ fromJSON(steps.toolchain.outputs.versions).node }}'
+      - name: Setup MSVC
+        if: runner.os == 'Windows'
+        uses: TheMrMilchmann/setup-msvc-dev@v4
+        with:
+          arch: x64
+      - name: Setup MoonBit
+        uses: hustcer/setup-moonbit@main
+        with:
+          version: ${{ fromJSON(steps.toolchain.outputs.versions).moonbit.distribution }}
+          core-version: ${{ fromJSON(steps.toolchain.outputs.versions).moonbit.core }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Setup Nushell
+        uses: hustcer/setup-nu@v3
+        with:
+          version: '*'
+      - name: Configure macOS deployment target
+        if: runner.os == 'macOS'
+        shell: nu {0}
+        run: "'MACOSX_DEPLOYMENT_TARGET=13.0' | save --append $env.GITHUB_ENV"
+      - name: Compile native xdoc
+        shell: nu --no-config-file {0}
+        working-directory: source
+        env:
+          # Actions writes the step script outside the checkout.
+          NU_LIB_DIRS: ${{ github.workspace }}/source
+          SOURCE_REVISION: ${{ inputs.source_revision }}
+          XDOC_PDFIUM_LINK_MODE: static
+          XDOC_RELEASE_LINK_OPTIMIZE: '1'
+        run: |
+          use tools/xdoc-cli-toolchain.nu [cli-release-toolchain cli-release-target cli-release-pdfium-url cli-native-allocator]
+
+          if (^git rev-parse HEAD | str trim) != $env.SOURCE_REVISION {
+            error make {msg: 'Checked-out source does not match the requested commit'}
+          }
+          let target = (cli-release-target)
+          $env.XDOC_PDFIUM_URL = (cli-release-pdfium-url (cli-release-toolchain) $target)
+          $env.MOONBIT_ALLOCATOR = (cli-native-allocator $target)
+
+          # Keep private source diagnostics and the compiled binary on the runner.
+          let update = (^moon update | complete)
+          if $update.exit_code != 0 {
+            error make {msg: $'MoonBit dependency update failed for ($target), exit code ($update.exit_code)'}
+          }
+          let build = (^moon -C s8fy build cmd/main --target native --release --strip | complete)
+          if $build.exit_code != 0 {
+            error make {msg: $'Native xdoc build failed for ($target), exit code ($build.exit_code)'}
+          }
+          let binary = (^node tools/moon-build-artifact.mjs --profile release | str trim)
+          let bytes = (ls $binary | get size.0 | into int)
+          if $bytes == 0 { error make {msg: 'The built xdoc binary is empty'} }
+          print $'Built native xdoc for ($target) from ($env.SOURCE_REVISION), ($bytes) bytes.'
