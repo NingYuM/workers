@@ -50,7 +50,7 @@ def platform-package [project: record, release: record, platform: record, extrac
     description: $'Native xdoc binary for ($platform.id).'
     homepage: $PACKAGE_HOMEPAGE
     bugs: {url: $PACKAGE_BUGS_URL}
-    license: 'PolyForm-Noncommercial-1.0.0'
+    license: 'SEE LICENSE IN LICENSE'
     author: 'hustcer'
     repository: {
       type: 'git'

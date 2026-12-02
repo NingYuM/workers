@@ -1,12 +1,55 @@
-PolyForm Noncommercial License 1.0.0
-https://polyformproject.org/licenses/noncommercial/1.0.0
+Structurify Commercial & Evaluation License (xdoc CLI)
 
-Required Notice: Copyright (c) 2025-PRESENT hustcer
+Copyright (c) 2025-PRESENT hustcer. All rights reserved.
 
-This module is source-available, not open source. No commercial use is granted
-to third parties under this module's default license unless separately
-licensed.
+This software is proprietary software distributed in compiled form. It is not
+open source or source-available software.
 
+1. Free Evaluation & Noncommercial Use
+You (whether an individual or a commercial organization) are granted a free,
+non-exclusive, non-transferable license to install and use `xdoc` without a
+commercial license credential solely for:
+  (a) local development, testing, internal prototyping, and proof-of-concept
+      (POC) evaluation, with no prior registration or separate evaluation
+      agreement required; and
+  (b) personal learning and noncommercial academic research,
+subject to the built-in Free mode limits (5 MiB combined PPTX input, 10 slides
+per task) and demo watermarks.
+
+2. Restrictions
+Unless expressly permitted under a separate written commercial license from the
+copyright holder, you may not:
+  (a) deploy or use `xdoc` in any commercial production workflow, CI pipeline,
+      shared server, customer-facing product, or commercial service;
+  (b) remove, obscure, alter, or bypass any demo watermark, watermark
+      obligation, size/slide limit, or runtime license verification mechanism;
+  (c) reverse engineer, decompile, or disassemble the compiled binary
+      artifacts, except to the extent expressly permitted by mandatory
+      applicable law; or
+  (d) redistribute modified binaries or resell `xdoc` as a standalone tool or
+      service.
+
+3. Commercial Production License
+Commercial production use, removal of plan demo watermarks, and lifting of Free
+mode limits require both:
+  (a) a valid commercial license agreement from the copyright holder (see
+      https://structurify.io or the accompanying COMMERCIAL-LICENSE.md when
+      provided); and
+  (b) an official signed machine license issued for `xdoc-cli` matching your
+      licensed plan (such as Personal or Enterprise).
+Technical access to runtime features or license verification alone does not
+grant commercial usage rights.
+
+4. Disclaimer & Limitation of Liability
+THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING
+FROM OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+---
+
+Third-party notice:
 The legacy HTML decoder and serializer include code adapted from
 `bobzhang/html_parser` under the Apache License 2.0. See
 `s8fy/3rd-party/html-parser` in the source repository for the upstream

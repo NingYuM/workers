@@ -310,11 +310,12 @@ per-user daemon are included in the launch plans; CI, shared servers, and
 Service/API use are outside those plans.
 
 The public packages use the
-[PolyForm Noncommercial License 1.0.0](https://github.com/hustcer/workers/blob/main/xdoc-npm/LICENSE)
-unless separately licensed. Runtime access and legal usage rights are separate;
-commercial use requires the applicable separate terms. Platform packages also
-retain the bundled PDFium license files and the upstream `THIRD-PARTY-NOTICES`
-file when present.
+[Structurify Commercial & Evaluation License](https://github.com/hustcer/workers/blob/main/xdoc-npm/LICENSE)
+(free for local development, testing, POC evaluation, and noncommercial use;
+commercial production use requires a separate commercial license). Runtime
+access and legal usage rights are separate; commercial use requires the
+applicable separate terms. Platform packages also retain the bundled PDFium
+license files and the upstream `THIRD-PARTY-NOTICES` file when present.
 
 ## Support and package maintenance
 
