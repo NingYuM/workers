@@ -2,29 +2,29 @@
   "schemaVersion": "xdoc-npm-release-lock/v1",
   "source": {
     "repository": "hustcer/pptx",
-    "tag": "v0.39.0",
-    "version": "0.39.0"
+    "tag": "v0.50.0",
+    "version": "0.50.0"
   },
   "assets": {
     "linux-arm64": {
       "name": "xdoc-linux-arm64.tar.gz",
-      "sha256": "929cfb400587368b84fbbe9bfed7c9a216e34cdbd9c3df1caa1e578506d340ad",
-      "sizeBytes": 9931129
+      "sha256": "167f9bd203c05530d0b5f240365b4ba7fb94687969c8053aeebb70cf5bc4fae0",
+      "sizeBytes": 9945288
     },
     "linux-x64": {
       "name": "xdoc-linux-x64.tar.gz",
-      "sha256": "fe331a0d6a1c5e6e5ade289764ce2dcb0c10c997949f0c6eddaa47908e57188f",
-      "sizeBytes": 10359335
+      "sha256": "3c9bb7e2e9abd8e5b37075fc21a5ad8bd4a8e6fda784d34b2e366e05aaf4ea3f",
+      "sizeBytes": 10364179
     },
     "macos-arm64": {
       "name": "xdoc-macos-arm64.tar.gz",
-      "sha256": "8ec103bfa09defb2a513b0cfe892aea1dbaec61bda4101698ec77f7e9f4463d9",
-      "sizeBytes": 8457741
+      "sha256": "52720d6d0f478c3280007f4963a2e9ecf60b0fa0cf6a42f0504645843cdc9628",
+      "sizeBytes": 8472839
     },
     "windows-x64": {
       "name": "xdoc-windows-x64.zip",
-      "sha256": "5b9a89bf2d8cd3d5ab9708879ab85ae925eeb5e016d66d4c7cc94f9a15540bbe",
-      "sizeBytes": 9962847
+      "sha256": "726f7f44ef0b7ce47f1a654e16f43743df0203cf76ae5e87a086ce414eec15ed",
+      "sizeBytes": 9970707
     }
   }
 }
